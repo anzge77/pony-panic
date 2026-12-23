@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff8fc8">
+  <title>Pony Panic!</title>
+  <meta name="claude:search" content="Pony Panic! ist ein buntes Tipp-Spiel für das Handy: In 30 Sekunden tippt man auf Karotten und Äpfel und weicht Pferdeäpfeln aus. Ein niedliches Pony kommentiert alles auf Schweizerdeutsch. Ein Reaktions- und Sammelspiel mit Highscore.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Anzeige oben: Punkte, Zeit, Highscore -->
+    <header id="hud">
+      <div class="hud-box">⭐ <span id="score">0</span></div>
+      <div class="hud-box" id="time-box">⏱️ <span id="time">30</span></div>
+      <div class="hud-box">🏆 <span id="highscore-hud">0</span></div>
+    </header>
+
+    <!-- Spielfeld: hier erscheinen die Gegenstände -->
+    <main id="field"></main>
+
+    <!-- Pony mit Sprechblase unten -->
+    <footer id="pony-area">
+      <div id="bubble">Sali zäme!</div>
+      <svg id="pony" viewBox="0 0 120 120" aria-label="Pony">
+        <!-- Mähne hinten -->
+        <path d="M38 28 C20 30 16 56 26 74 C30 60 34 50 42 44 Z" fill="#ff5fa2"/>
+        <!-- Hals und Kopf -->
+        <ellipse cx="62" cy="62" rx="34" ry="36" fill="#fff3e6"/>
+        <!-- Ohren -->
+        <path d="M40 34 L36 10 L54 28 Z" fill="#fff3e6"/>
+        <path d="M42 30 L39 16 L50 27 Z" fill="#ffb3d1"/>
+        <path d="M72 28 L84 8 L86 32 Z" fill="#fff3e6"/>
+        <path d="M76 27 L83 15 L84 30 Z" fill="#ffb3d1"/>
+        <!-- Mähne vorne (Stirnlocke) -->
+        <path d="M46 26 C54 14 74 14 80 26 C72 22 66 30 60 26 C56 32 50 28 46 26 Z" fill="#ff5fa2"/>
+        <path d="M44 30 C40 22 30 24 30 34 C36 30 40 32 44 30 Z" fill="#a66bff"/>
+        <!-- Schnauze -->
+        <ellipse cx="66" cy="84" rx="26" ry="18" fill="#ffd2b3"/>
+        <ellipse cx="57" cy="82" rx="3.5" ry="4.5" fill="#b0705a"/>
+        <ellipse cx="75" cy="82" rx="3.5" ry="4.5" fill="#b0705a"/>
+        <!-- Mund -->
+        <path id="mouth" d="M58 92 Q66 99 74 92" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Augen -->
+        <g id="eyes">
+          <ellipse cx="50" cy="56" rx="7" ry="9" fill="#2b1b3a"/>
+          <ellipse cx="80" cy="56" rx="7" ry="9" fill="#2b1b3a"/>
+          <circle cx="52" cy="52" r="3" fill="#fff"/>
+          <circle cx="82" cy="52" r="3" fill="#fff"/>
+        </g>
+        <!-- Bäckchen -->
+        <ellipse cx="38" cy="70" rx="6" ry="4" fill="#ff9ec4" opacity="0.8"/>
+        <ellipse cx="94" cy="70" rx="6" ry="4" fill="#ff9ec4" opacity="0.8"/>
+      </svg>
+    </footer>
+
+    <!-- Startbildschirm -->
+    <section id="start-screen" class="overlay">
+      <div class="card">
+        <h1>Pony<br>Panic!</h1>
+        <div class="big-emoji">🐴</div>
+        <p>Tipp uf d'Leckereie, bevor sie verschwinded!</p>
+        <ul class="rules">
+          <li>🥕 Rüebli <b>+10</b></li>
+          <li>🍎 Öpfel <b>+20</b></li>
+          <li>💩 Rossbolle <b>−10</b></li>
+        </ul>
+        <p class="small">🏆 Highscore: <span id="highscore-start">0</span></p>
+        <button id="start-btn" class="big-btn">Los gaht's!</button>
+      </div>
+    </section>
+
+    <!-- Endbildschirm -->
+    <section id="end-screen" class="overlay hidden">
+      <div class="card">
+        <h2>Fertig!</h2>
+        <div class="big-emoji" id="end-emoji">🐴</div>
+        <p class="final-label">Dini Pünkt:</p>
+        <p id="final-score">0</p>
+        <p id="new-record" class="hidden">🎉 Neue Rekord! 🎉</p>
+        <p id="end-comment"></p>
+        <p class="small">🏆 Highscore: <span id="highscore-end">0</span></p>
+        <button id="again-btn" class="big-btn">Nochmal spielen</button>
+      </div>
+    </section>
+
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

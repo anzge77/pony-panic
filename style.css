@@ -1,0 +1,271 @@
+/* ===== Grundeinstellungen ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation; /* verhindert Doppeltipp-Zoom */
+  font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", system-ui, sans-serif;
+  background: #87d8ff;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  /* Himmel oben, Wiese unten */
+  background: linear-gradient(#87d8ff 0%, #bdeaff 55%, #8fe07a 55%, #5cc24a 100%);
+  overflow: hidden;
+}
+
+/* ===== Anzeige oben ===== */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  z-index: 5;
+}
+
+.hud-box {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+  background: #fff;
+  border: 4px solid #ff5fa2;
+  border-radius: 18px;
+  padding: 6px 4px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #6a2c91;
+  box-shadow: 0 4px 0 #d23f82;
+}
+
+#time-box.hurry {
+  animation: pulse 0.5s infinite alternate;
+  border-color: #ff3b3b;
+  color: #ff3b3b;
+}
+
+/* ===== Spielfeld ===== */
+#field {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.item {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  font-size: 56px;
+  line-height: 76px;
+  text-align: center;
+  cursor: pointer;
+  animation: pop-in 0.25s ease-out, wobble 1s ease-in-out 0.25s infinite;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.2));
+}
+
+.item.fading {
+  animation: fade-out 0.3s forwards;
+  pointer-events: none;
+}
+
+.item.caught {
+  animation: caught 0.3s forwards;
+  pointer-events: none;
+}
+
+/* Fliegende Punktezahl */
+.points {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: bold;
+  pointer-events: none;
+  animation: float-up 0.8s forwards;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
+}
+.points.plus  { color: #1aa34a; }
+.points.minus { color: #e02424; }
+
+/* ===== Pony unten ===== */
+#pony-area {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+#pony {
+  width: 130px;
+  height: 130px;
+  transform-origin: 50% 100%;
+}
+#pony.happy { animation: hop 0.4s ease-out; }
+#pony.yuck  { animation: shake 0.4s ease-in-out; }
+
+#bubble {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 3px solid #6a2c91;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #6a2c91;
+  white-space: nowrap;
+  max-width: 95%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 4;
+}
+#bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-top-color: #6a2c91;
+  border-bottom: 0;
+}
+#bubble.pop { animation: bubble-pop 0.3s ease-out; }
+
+/* ===== Start- und Endbildschirm ===== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(106, 44, 145, 0.55);
+  z-index: 10;
+  padding: 20px;
+}
+.hidden { display: none !important; }
+
+.card {
+  background: #fffaf0;
+  border: 6px solid #ff5fa2;
+  border-radius: 30px;
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  color: #6a2c91;
+  box-shadow: 0 10px 0 #d23f82;
+  animation: pop-in 0.35s ease-out;
+}
+
+h1, h2 {
+  font-size: 3rem;
+  line-height: 1;
+  color: #ff5fa2;
+  text-shadow: 3px 3px 0 #6a2c91;
+  margin-bottom: 8px;
+}
+
+.big-emoji {
+  font-size: 4.5rem;
+  animation: hop 1s ease-in-out infinite;
+}
+
+.card p { font-size: 1.2rem; margin: 8px 0; }
+.card .small { font-size: 1rem; opacity: 0.85; }
+
+.rules {
+  list-style: none;
+  font-size: 1.4rem;
+  margin: 10px 0;
+}
+.rules li { margin: 4px 0; }
+
+.final-label { margin-bottom: 0 !important; }
+#final-score {
+  font-size: 4rem !important;
+  font-weight: bold;
+  color: #ff5fa2;
+  margin: 0 !important;
+}
+#new-record {
+  font-size: 1.4rem !important;
+  color: #e08a00;
+  animation: pulse 0.5s infinite alternate;
+}
+
+.big-btn {
+  display: block;
+  width: 100%;
+  min-height: 70px;
+  margin-top: 14px;
+  font-family: inherit;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  background: #ff5fa2;
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 6px 0 #c2306f;
+  cursor: pointer;
+}
+.big-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #c2306f;
+}
+
+/* ===== Animationen ===== */
+@keyframes pop-in {
+  0%   { transform: scale(0); }
+  80%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+@keyframes fade-out {
+  to { transform: scale(0); opacity: 0; }
+}
+@keyframes caught {
+  to { transform: scale(1.8); opacity: 0; }
+}
+@keyframes float-up {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-70px); opacity: 0; }
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-18px) scale(1.05); }
+}
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-12deg); }
+  75%      { transform: rotate(12deg); }
+}
+@keyframes pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+@keyframes bubble-pop {
+  0%   { transform: translateX(-50%) scale(0.6); }
+  100% { transform: translateX(-50%) scale(1); }
+}
